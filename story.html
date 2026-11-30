@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#102c32" />
-    <title>The last three cases · LotLatch</title>
+    <title>The case that filled the order · LotLatch</title>
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="./story.css" />
   </head>
@@ -24,12 +24,12 @@
       <article>
         <header class="story-intro">
           <p class="kicker">PROJECT STORY</p>
-          <h1>The last three cases<span>.</span></h1>
+          <h1>The case that filled the order<span>.</span></h1>
           <p>
-            A café has shelf space for three cases of coffee. Its roaster sells
-            twelve at a time. LotLatch lets the café reserve its three cases
-            alongside orders from neighbouring shops. When the twelfth case is
-            reserved, the supplier gets one payment for the whole lot.
+            A wholesaler wants a full order. A neighbourhood shop wants just the
+            cases it can sell. LotLatch lets several shops reserve their own
+            quantities and gives the supplier one payment when the last case is
+            claimed.
           </p>
         </header>
         <div class="story-grid">
@@ -38,23 +38,57 @@
               controls
               playsinline
               preload="metadata"
-              aria-label="LotLatch browser rehearsal with English captions"
+              aria-label="LotLatch payment and refund demo"
             >
               <source src="./demo.mp4" type="video/mp4" />
-              <a href="./demo.mp4">Watch the one-minute browser rehearsal</a>
+              <a href="./demo.mp4">Watch the LotLatch demo</a>
             </video>
             <figcaption>
-              Browser rehearsal <span>1 minute · English captions</span>
+              LotLatch demo <span>QDay Aevum Testnet</span>
             </figcaption>
           </figure>
           <div class="story-copy">
             <p>
-              Buying groups already combine small orders to meet wholesale
-              minimums. Open Food Network helps buyers assemble complete
-              batches. Wholesaler Honest to Goodness describes the coordinator
-              who collects orders and pays on behalf of the group. LotLatch
-              connects those two jobs. Each shop chooses its quantity, sees the
-              supplier and cutoff, and commits its own share.
+              On QDay Aevum Testnet, two buyers filled a three-unit lot priced
+              at 0.25 tUSD8 per unit. The first buyer reserved two units for
+              0.50 tUSD8. The second reserved the last unit for 0.25. In that
+              same transaction, the contract transferred all 0.75 tUSD8 to the
+              named supplier. The receipt shows both the last buyer’s
+              contribution and the supplier’s payment.
+            </p>
+            <p class="story-sources">
+              <a href="./?lot=1"
+                >Open settled lot 1</a
+              >
+              ·
+              <a
+                href="https://explorer-test.qday.info/tx/0x29afa143acea3c3327084a647c55399f06abf4a8065daeafc36edcc6edcf09ef"
+                >Supplier payment receipt</a
+              >
+            </p>
+            <p>
+              A second lot reached its cutoff with units still available. The
+              buyer who had committed one unit claimed its 0.25 tUSD8 back. The
+              refund receipt shows the test tokens moving from the contract to
+              that buyer’s wallet.
+            </p>
+            <p class="story-sources">
+              <a href="./?lot=2"
+                >Open refund lot 2</a
+              >
+              ·
+              <a
+                href="https://explorer-test.qday.info/tx/0x06c381f32c9786b8a927b033b6c19532c6a9b717bec787a0d346266933f40cce"
+                >Buyer refund receipt</a
+              >
+            </p>
+            <p>
+              Buying groups already combine small orders to reach wholesale
+              minimums. Open Food Network helps groups assemble complete
+              batches, and Honest to Goodness describes the coordinator who
+              collects orders and pays the wholesaler. LotLatch lets each shop
+              commit funds directly against the same supplier, price, quantity
+              and deadline.
             </p>
             <p class="story-sources">
               <a
@@ -65,19 +99,6 @@
               <a href="https://goodness.com.au/buying-groups-faqs/"
                 >Honest to Goodness buying groups</a
               >
-            </p>
-            <p>
-              In the browser rehearsal, nine cases are reserved at 2.50 tUSD8
-              apiece. The last café commits 7.50 tUSD8 for three cases. That
-              final reservation releases all 30 tUSD8 to the roaster in the same
-              transaction. A second lot reaches its cutoff with cases still
-              open. A merchant claims 5 tUSD8 for its two cases, and every other
-              contributor can claim independently.
-            </p>
-            <p>
-              The Solidity contract fixes the supplier, price, quantity and
-              deadline when a lot opens. Its payment flow is designed for the
-              official tUSD8 test token on QDay Aevum.
             </p>
             <a class="try-desk" href="./">Try the purchasing desk →</a>
           </div>

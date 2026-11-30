@@ -1,0 +1,14 @@
+{
+  "chainId": 44005,
+  "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "contract": "0x7f0fE90f0554F82a51b7AFD9F8Ff10a2c9CdF161",
+  "lotId": "2",
+  "buyer": "0x02e280E549AA14D25670295960Cad7267273B0F4",
+  "units": 1,
+  "amount": "250000",
+  "deadline": 1796038889,
+  "createTx": "0x56013c2944d299cc4df7f016ed3a1e5aaacae9b2bcca534db40789a73bfc583b",
+  "pledgeTx": "0x82e854695c238dc9fa21001df2ff311a8851c364d5d432cd579560799d3dc80a",
+  "refundTx": "0x06c381f32c9786b8a927b033b6c19532c6a9b717bec787a0d346266933f40cce",
+  "refundBlock": 4512014
+}
