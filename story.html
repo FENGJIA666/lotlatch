@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#102c32" />
+    <title>The last three cases · LotLatch</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./story.css" />
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to project story</a>
+    <header class="header">
+      <div class="head-inner">
+        <a class="brand" href="./" aria-label="LotLatch home">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span
+          >LotLatch
+        </a>
+        <span class="header-label">GROUP BUYING DESK</span>
+        <a class="back-desk" href="./">← Purchasing desk</a>
+      </div>
+    </header>
+    <main id="story" class="story-page" tabindex="-1">
+      <article>
+        <header class="story-intro">
+          <p class="kicker">PROJECT STORY</p>
+          <h1>The last three cases<span>.</span></h1>
+          <p>
+            A café has shelf space for three cases of coffee. Its roaster sells
+            twelve at a time. LotLatch lets the café reserve its three cases
+            alongside orders from neighbouring shops. When the twelfth case is
+            reserved, the supplier gets one payment for the whole lot.
+          </p>
+        </header>
+        <div class="story-grid">
+          <figure class="story-film">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              aria-label="LotLatch browser rehearsal with English captions"
+            >
+              <source src="./demo.mp4" type="video/mp4" />
+              <a href="./demo.mp4">Watch the one-minute browser rehearsal</a>
+            </video>
+            <figcaption>
+              Browser rehearsal <span>1 minute · English captions</span>
+            </figcaption>
+          </figure>
+          <div class="story-copy">
+            <p>
+              Buying groups already combine small orders to meet wholesale
+              minimums. Open Food Network helps buyers assemble complete
+              batches. Wholesaler Honest to Goodness describes the coordinator
+              who collects orders and pays on behalf of the group. LotLatch
+              connects those two jobs. Each shop chooses its quantity, sees the
+              supplier and cutoff, and commits its own share.
+            </p>
+            <p class="story-sources">
+              <a
+                href="https://guide.openfoodnetwork.org/basic-features/products-1/group-buy-for-bulk-ordering"
+                >Open Food Network group buying</a
+              >
+              ·
+              <a href="https://goodness.com.au/buying-groups-faqs/"
+                >Honest to Goodness buying groups</a
+              >
+            </p>
+            <p>
+              In the browser rehearsal, nine cases are reserved at 2.50 tUSD8
+              apiece. The last café commits 7.50 tUSD8 for three cases. That
+              final reservation releases all 30 tUSD8 to the roaster in the same
+              transaction. A second lot reaches its cutoff with cases still
+              open. A merchant claims 5 tUSD8 for its two cases, and every other
+              contributor can claim independently.
+            </p>
+            <p>
+              The Solidity contract fixes the supplier, price, quantity and
+              deadline when a lot opens. Its payment flow is designed for the
+              official tUSD8 test token on QDay Aevum.
+            </p>
+            <a class="try-desk" href="./">Try the purchasing desk →</a>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <div><b>LotLatch</b><span>Group purchasing · Test tokens only</span></div>
+      <a
+        href="https://qday.io/builder-challenge"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Aevum Builder Challenge ↗</a
+      >
+    </footer>
+  </body>
+</html>
