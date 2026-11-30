@@ -1,0 +1,14 @@
+{
+  "chainId": 44005,
+  "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "contract": "0x7f0fE90f0554F82a51b7AFD9F8Ff10a2c9CdF161",
+  "supplier": "0x02e280E549AA14D25670295960Cad7267273B0F4",
+  "lotId": "1",
+  "unitPrice": "250000",
+  "targetUnits": 3,
+  "deployTx": "0x3e9ca7d91d6c97dd46e07d26ba7470e13e839896398e9e4f5633c0682e1dd084",
+  "createTx": "0x4022091b0edd552a1c2a689970579af5b486679f590d6250b5787dad91d78de5",
+  "firstPledgeTx": "0x1a19baee927478deecd145fb8de5a004ea3dc89430a57e31f48dc7639a9f0d27",
+  "settlementTx": "0x29afa143acea3c3327084a647c55399f06abf4a8065daeafc36edcc6edcf09ef",
+  "settlementBlock": 4511914
+}

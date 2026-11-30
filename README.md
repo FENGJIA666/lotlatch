@@ -2,7 +2,14 @@
 
 A café needs three cases of coffee. Its wholesaler sells twelve at a time. With LotLatch, nearby merchants reserve the cases they can use and the last reservation pays the supplier for the whole order. If the lot closes short, each merchant can claim its own contribution.
 
-Try the [purchasing desk](https://fengjia666.github.io/lotlatch/) or watch the [one-minute captioned demo](https://fengjia666.github.io/lotlatch/demo.mp4). The recording follows the guided browser rehearsal. The project story explains how the last three cases turn twelve individual units into one supplier payment. [Project story](https://fengjia666.github.io/lotlatch/story.html) · [Video in this repository](public/demo.mp4) · [Live presentation guide](docs/demo.md)
+Two buyers used LotLatch on QDay Aevum Testnet to fill a three-case order. The first reserved two cases for 0.50 tUSD8. The second reserved the last case for 0.25 tUSD8, paying the supplier the full 0.75 tUSD8 in that same transaction. In a second order, a buyer claimed its 0.25 tUSD8 back after the cutoff. Open either order without connecting a wallet.
+
+| Testnet order | Purchasing desk | On-chain receipt |
+| --- | --- | --- |
+| Three cases filled, supplier paid 0.75 tUSD8 | [Open lot 1](https://fengjia666.github.io/lotlatch/?lot=1) | [Supplier payment](https://explorer-test.qday.info/tx/0x29afa143acea3c3327084a647c55399f06abf4a8065daeafc36edcc6edcf09ef) |
+| One case reserved, buyer refunded 0.25 tUSD8 | [Open lot 2](https://fengjia666.github.io/lotlatch/?lot=2) | [Buyer refund](https://explorer-test.qday.info/tx/0x06c381f32c9786b8a927b033b6c19532c6a9b717bec787a0d346266933f40cce) |
+
+[Watch the captioned demo](https://fengjia666.github.io/lotlatch/demo.mp4) · [Read the project story](https://fengjia666.github.io/lotlatch/story.html) · [Live presentation guide](docs/demo.md)
 
 ## Try a group order
 
@@ -12,7 +19,7 @@ From the repository root, serve the included application with Python 3.
 python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 ```
 
-Open [the purchasing desk](http://127.0.0.1:8080). Choose **Guided demo** to try three cases without a wallet.
+Open [the purchasing desk](http://127.0.0.1:8080). Choose **Guided demo** to try the following illustrative examples in your browser.
 
 | Case | Your action | What to look for |
 | --- | --- | --- |
@@ -22,7 +29,7 @@ Open [the purchasing desk](http://127.0.0.1:8080). Choose **Guided demo** to try
 
 ## Why this payment exists
 
-In group buying, a coordinator can face two different totals: the units buyers want and the minimum the supplier will ship. Open Food Network documents how buying groups combine small orders into a bulk quantity. Wholesale supplier Honest to Goodness explains how a group coordinator collects orders and arranges payment. LotLatch connects those two jobs by settling all contributions when the group reaches the supplier's fixed quantity. [Open Food Network buying guide](https://guide.openfoodnetwork.org/basic-features/products-1/group-buy-for-bulk-ordering) · [Honest to Goodness buying-group FAQ](https://goodness.com.au/buying-groups-faqs/)
+A buying-group coordinator adds up the units each buyer wants and checks that the total reaches the supplier’s wholesale minimum. Open Food Network documents how buying groups combine small orders into a bulk quantity. Wholesale supplier Honest to Goodness explains how a group coordinator collects orders and arranges payment. LotLatch connects those two jobs by settling all contributions when the group reaches the supplier's fixed quantity. [Open Food Network buying guide](https://guide.openfoodnetwork.org/basic-features/products-1/group-buy-for-bulk-ordering) · [Honest to Goodness buying-group FAQ](https://goodness.com.au/buying-groups-faqs/)
 
 ## How settlement works
 
@@ -64,7 +71,7 @@ The three local tests passed. They check fixed terms and integer arithmetic, a c
 
 ### Aevum Testnet
 
-In the purchasing desk, select **Aevum testnet → Check network** to read the public chain and tUSD8 metadata. This preview's [deployment manifest](public/deployment.json) has an empty contract address. Public settlement and refund receipts are pending.
+In the purchasing desk, select **Aevum testnet → Check network** to read the public chain and tUSD8 metadata. The [deployment manifest](public/deployment.json) points to the contract for both recorded orders. Blockscout has verified its source against the deployed bytecode. [Verified LotLatch contract](https://explorer-test.qday.info/address/0x7f0fE90f0554F82a51b7AFD9F8Ff10a2c9CdF161?tab=contract)
 
 To reproduce the small, two-buyer testnet order, use the dedicated wallets created by the status command. Their keys stay outside the repository. Fund the printed sponsor address with at least 0.02 tQDAY and 0.75 tUSD8. You can transfer test tokens from an already funded Aevum wallet. The web faucet opens with **Connect Wallet** and lists Ethereum mainnet eligibility conditions for connected wallets. Verified QDay Discord members can also enter `/faucet` with the sponsor's address in the official `#faucet` channel. [Web faucet](https://faucet.qday.info/en) · [QDay funding FAQ and Discord link](https://qday.io/builder-challenge)
 
@@ -81,7 +88,7 @@ The run creates a lot for three cases at 0.25 tUSD8 each and splits the commitme
 
 The refund command uses the same wallets to open a second, 12-case lot, commit one case and wait for the cutoff. It saves `public/aevum-refund.json` after verifying the buyer's 0.25 tUSD8 claim. The read-only refund check compares the deposit and return transfers, the timestamps of their blocks and the buyer's remaining claim. Both verifiers print explorer links to the matching transactions. [Proof runner](scripts/chain-aevum.mjs) · [Aevum explorer](https://explorer-test.qday.info)
 
-After deployment, open the contract address in Aevum's Blockscout explorer and select source verification with standard JSON input. Upload `build/LotLatch.standard-input.json` from `npm run compile`, choose compiler `v0.8.30+commit.73712a01` and select `contracts/LotLatch.sol:LotLatch`.
+The verified explorer entry uses the standard JSON input generated at `build/LotLatch.standard-input.json` by `npm run compile`, compiler `v0.8.30+commit.73712a01` and contract `contracts/LotLatch.sol:LotLatch`. [Settlement data](public/aevum-proof.json) · [Refund data](public/aevum-refund.json)
 
 ## From demo to pilot
 
