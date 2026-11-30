@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#102c32" />
+    <title>LotLatch · Group buying desk</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to purchasing desk</a>
+    <header class="header">
+      <div class="head-inner">
+        <a class="brand" href="./" aria-label="LotLatch home"
+          ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span
+          >LotLatch</a
+        >
+        <span class="header-label">GROUP BUYING DESK</span>
+        <nav class="mode" aria-label="Workspace mode">
+          <button type="button" id="mode-demo" aria-pressed="true">
+            Guided demo
+          </button>
+          <button type="button" id="mode-live" aria-pressed="false">
+            Aevum testnet
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main id="desk" tabindex="-1">
+      <div class="intro">
+        <div>
+          <p class="kicker">MERCHANT WORKSPACE</p>
+          <h1>Purchasing desk<span>.</span></h1>
+        </div>
+        <div id="context"></div>
+      </div>
+      <section id="setup" aria-label="Workspace settings"></section>
+      <div id="workspace" aria-busy="false"></div>
+      <div
+        id="notice"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+    </main>
+    <footer>
+      <div><b>LotLatch</b><span>Group purchasing · Test tokens only</span></div>
+      <a
+        href="https://qday.io/builder-challenge"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Aevum Builder Challenge ↗</a
+      >
+    </footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
