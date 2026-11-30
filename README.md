@@ -2,7 +2,7 @@
 
 A café needs three cases of coffee. Its wholesaler sells twelve at a time. With LotLatch, nearby merchants reserve the cases they can use and the last reservation pays the supplier for the whole order. If the lot closes short, each merchant can claim its own contribution.
 
-Try the [purchasing desk](https://fengjia666.github.io/lotlatch/) or watch the [one-minute captioned demo](https://fengjia666.github.io/lotlatch/demo.mp4). The recording follows the guided browser rehearsal. The project story explains how the last three cases turn twelve individual units into one supplier payment. [Project story](docs/project-story.md) · [Video in this repository](public/demo.mp4) · [Live presentation guide](docs/demo.md)
+Try the [purchasing desk](https://fengjia666.github.io/lotlatch/) or watch the [one-minute captioned demo](https://fengjia666.github.io/lotlatch/demo.mp4). The recording follows the guided browser rehearsal. The project story explains how the last three cases turn twelve individual units into one supplier payment. [Project story](https://fengjia666.github.io/lotlatch/story.html) · [Video in this repository](public/demo.mp4) · [Live presentation guide](docs/demo.md)
 
 ## Try a group order
 
